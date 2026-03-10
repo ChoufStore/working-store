@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>working-store</title><style>body{font-family:Arial;text-align:center;padding:50px;background:#c17b4c;color:white;}</style></head>
+<body><h1>🇲🇦 working-store</h1><div id="products"></div>
+<script>
+fetch('https://firestore.googleapis.com/v1/projects/choufstore-1a66b/databases/(default)/documents/stores/working-store/products')
+    .then(r => r.json()).then(data => {
+        let html = '';
+        data.documents?.forEach(doc => {
+            const f = doc.fields;
+            html += `<div>${f.icon?.stringValue || '📦'} ${f.name.stringValue} - ${f.price.integerValue} MAD</div>`;
+        });
+        document.getElementById('products').innerHTML = html || '<p>No products</p>';
+    });
+</script>
+</body>
+</html>
